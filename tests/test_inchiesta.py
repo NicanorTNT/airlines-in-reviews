@@ -107,7 +107,7 @@ def test_solo_totali(reali):
 def test_pagina_pubblicata_aggiornata(reali):
     scritta = (pagina.RADICE / "docs" / "index.html").read_text(encoding="utf-8")
     assert scritta == pagina.crea(reali), "rigenera la pagina con: python -m airlines.pagina"
-    assert not re.search(r"<script|<link|src=|@import|url\(", scritta)
+    assert not re.search(r'<script|<link(?! rel="icon" type="image/svg\+xml" href="data:)|src=|@import|url\(', scritta)
 
 
 def test_esempio(database):
