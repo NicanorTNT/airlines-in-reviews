@@ -1,0 +1,10 @@
+argomento,espressione
+Rimborso,\brefund
+Rimborso,\breimburs
+Voucher,\bvoucher
+Voucher,\bcredit(s|ed)?\b
+Cancellazione,\bcancel
+Covid,\bcovid
+Covid,\bcorona
+Covid,\bpandemic
+Covid,\bpcr\b

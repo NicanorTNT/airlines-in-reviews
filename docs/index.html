@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Si vola peggio, o ha smesso di scrivere chi era contento?</title>
+<meta name="description" content="Dal 2020 le recensioni delle compagnie aeree sono quasi tutte negative. Un’inchiesta in tre prove su chi le scrive.">
+<style>
+/* Una cabina da cento posti vista dall’alto. Blu chi è contento, arancio salvagente chi non lo è. I colori sono fissi. */
+:root {
+  color-scheme: light;
+  --cielo: #c9d9ec; --notte: #17173d; --secondo: #43476e; --bianco: #fff; --vuoto: #dde4ef; --riga: #9fb1cc;
+  --pos: #2746c9; --tre: #7f86ad; --neg: #d63f0b;
+  font: 1.125rem/1.55 Bahnschrift, "DIN Alternate", "Barlow", "Roboto", "Helvetica Neue", Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--cielo); color: var(--notte); overflow-x: clip; }
+h1, h2, h3, p, ul, ol, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2 { font-weight: 600; font-stretch: 87%; line-height: 1.05; letter-spacing: -.01em; text-wrap: balance; }
+b { font-weight: 600; }
+a { color: inherit; text-underline-offset: .15em; }
+a:focus-visible { outline: 3px solid var(--notte); outline-offset: 3px; }
+.avviso { padding: .7rem 5vw; background: var(--notte); color: #fff; }
+.modello { position: absolute; }
+.neg { --c: var(--neg); } .tre { --c: var(--tre); } .pos { --c: var(--pos); } .vuoto { --c: var(--vuoto); }
+
+header { padding: 3.5rem 5vw 2.5rem; display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 1.5rem 4vw; align-items: end; }
+h1 { font-size: clamp(2.5rem, 5.6vw, 5.6rem); }
+header p { font-size: 1.25rem; line-height: 1.45; padding-bottom: .4rem; }
+
+/* Gli aerei escono dal bordo destro della pagina */
+.volo { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: .6rem 2.5rem; padding-top: 1.2rem; }
+.volo h2 { font-size: 1.5rem; padding-left: 5vw; }
+.volo ul { display: flex; flex-wrap: wrap; gap: .2rem 1.6rem; padding-right: 5vw; }
+.volo li::before { content: ""; display: inline-block; width: .8em; height: .95em; margin-right: .4em; border-radius: .22em; background: var(--c); vertical-align: -.1em; }
+.volo .vuoto::before { background: var(--bianco); box-shadow: inset 0 0 0 2px var(--riga); }
+.volo svg { grid-column: 1 / -1; width: 100%; display: block; }
+.fusoliera { fill: var(--bianco); }
+.vetri { fill: var(--notte); }
+.volo use { fill: var(--c); }
+.volo use.via { fill: var(--vuoto); animation: scende .5s calc(.8s + var(--n) * 18ms) both; }
+@keyframes scende { from { fill: var(--c); } }
+.cabine figcaption { padding: 1.2rem 5vw 0; max-width: calc(46rem + 5vw); }
+
+section { padding: 7rem 5vw 0; }
+section h2 { font-size: clamp(1.9rem, 3.4vw, 3rem); }
+section p { max-width: 38rem; }
+figcaption { color: var(--secondo); font-size: 1rem; line-height: 1.45; }
+section figcaption { padding-top: 1.4rem; max-width: 38rem; }
+
+.indizio { display: grid; gap: 1.5rem; }
+.finestrini { display: grid; grid-template-columns: repeat(8, minmax(0, 7rem)); justify-content: space-between; gap: 1rem; padding-top: 1.5rem; text-align: center; line-height: 1.25; }
+.finestrini li { display: grid; }
+.finestrini i { aspect-ratio: 5 / 7; border: clamp(4px, .7vw, 9px) solid var(--bianco); border-radius: 42% / 30%; background: linear-gradient(var(--neg) 0 0) no-repeat 0 0 / 100% calc(var(--v) * 1%) #8fb4e6; }
+.finestrini b { font-size: 1.9rem; padding-top: .6rem; }
+.finestrini span { color: var(--secondo); }
+
+.prova { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem 6vw; align-items: start; }
+.prova > div { display: grid; gap: 1.2rem; }
+.prova h2 { padding-bottom: .4rem; }
+
+.restano { display: grid; gap: 1.5rem; }
+.restano li { display: grid; grid-template-columns: 1fr auto; align-items: baseline; }
+.restano b { font-size: 2.2rem; line-height: 1.2; }
+.restano i { grid-column: 1 / -1; height: 1.5rem; border-radius: 4px; background: linear-gradient(var(--c, var(--notte)) 0 0) no-repeat 0 0 / calc(var(--v) * 1%) 100% var(--bianco); }
+
+h3 { font-size: 1.125rem; font-weight: 600; }
+.tratti { display: grid; gap: .6rem; padding: .7rem 0 2.2rem; }
+.tratti:last-of-type { padding-bottom: 0; }
+.tratti li { display: grid; grid-template-columns: 10.5rem 1fr; gap: 1rem; align-items: center; }
+.tratti div { position: relative; height: 2.6rem; background: linear-gradient(var(--riga) 0 0) no-repeat 0 50% / 100% 1px; }
+.tratti i { position: absolute; top: 50%; translate: 0 -50%; }
+.tratti .filo { left: calc(var(--a) * 1%); width: calc((var(--b) - var(--a)) * 1%); height: 6px; background: var(--neg); }
+.tratti i.da, .tratti i.a { width: 1.05rem; aspect-ratio: 1; border-radius: 50%; border: 3px solid var(--neg); translate: -50% -50%; }
+.tratti i.da { left: calc(var(--a) * 1%); background: var(--cielo); }
+.tratti i.a { left: calc(var(--b) * 1%); background: var(--neg); }
+.tratti b { position: absolute; top: 50%; font-size: 1.35rem; line-height: 1; translate: 0 -50%; padding-inline: .25rem; background: var(--cielo); }
+.tratti b.da { right: calc(100% - var(--a) * 1% + .75rem); }
+.tratti b.a { left: calc(var(--b) * 1% + .75rem); }
+
+.chiave { display: flex; flex-wrap: wrap; gap: .2rem 1.6rem; padding-bottom: 1.8rem; }
+.chiave li::before { content: ""; display: inline-block; width: 1.6em; margin-right: .5em; vertical-align: .25em; border-top: 4px solid var(--neg); }
+.chiave .senza::before { border-top: 4px dashed var(--notte); }
+.linee { position: relative; height: 20rem; margin: 0 1.5rem 0 2.2rem; }
+.linee svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.linee polyline { fill: none; stroke: var(--neg); stroke-width: 3.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.linee polyline.senza { stroke: var(--notte); stroke-dasharray: 9 5; }
+.griglia li { position: absolute; bottom: calc(var(--y) * 1%); left: -2.2rem; right: 0; line-height: 0; font-size: 1rem; color: var(--secondo); }
+.griglia li::after { content: ""; position: absolute; left: 2.2rem; right: 0; top: 0; border-top: 1px solid var(--riga); }
+.linee b { position: absolute; left: calc(var(--x) * 1%); bottom: calc(var(--y) * 1%); font-size: 1.35rem; line-height: 1; translate: -50% -.45rem; }
+.linee b.senza { translate: -50% 1.7rem; }
+.anni { display: flex; justify-content: space-between; margin: .7rem .2rem 0 .9rem; font-size: 1rem; color: var(--secondo); }
+
+.verdetto { display: grid; gap: 1.4rem; }
+.risposta { font-size: clamp(1.9rem, 4.6vw, 4.2rem); line-height: 1.12; font-weight: 600; font-stretch: 87%; max-width: 19em; text-wrap: balance; }
+footer { padding: 6rem 5vw 4rem; display: grid; gap: .8rem; font-size: 1rem; color: var(--secondo); }
+footer p { max-width: 46rem; }
+
+@media (max-width: 56rem) {
+  header, .prova { grid-template-columns: minmax(0, 1fr); }
+  header { padding-top: 2.2rem; }
+  section { padding-top: 5rem; }
+}
+@media (max-width: 36rem) {
+  :root { font-size: 1.0625rem; }
+  .volo { grid-template-columns: 1fr; gap: .3rem; }
+  .volo ul { padding-left: 5vw; gap: .1rem 1rem; }
+  .volo svg { margin-top: .5rem; }
+  .finestrini { grid-template-columns: repeat(4, 1fr); gap: 1.4rem 1rem; }
+  .tratti li { grid-template-columns: 1fr; gap: 0; }
+  .linee { height: 15rem; margin-right: .8rem; }
+  .linee b { font-size: 1.15rem; }
+  .anni { font-size: .8rem; }
+}
+@media (prefers-reduced-motion: reduce) { .volo use.via { animation: none; } }
+@media print { body { print-color-adjust: exact; } .volo use.via { animation: none; } }
+
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" class="modello" aria-hidden="true"><defs><g id="posto"><rect width="7.4" height="9.6" rx="2"/><rect x="8" y=".6" width="2.4" height="8.4" rx="1.2"/></g></defs></svg>
+<main>
+<header>
+  <h1>Si vola peggio, o ha smesso di scrivere chi era contento?</h1>
+  <p>Nel 2019 una recensione su tre sulle compagnie aeree era negativa. Nel 2022 sono quasi tre su quattro. Ho cercato il motivo in 473.648 recensioni.</p>
+</header>
+
+<figure class="cabine">
+  <div class="volo"><h2>Viaggi del 2019</h2><ul><li class="pos"><b>50</b> contenti</li><li class="tre"><b>15</b> così così</li><li class="neg"><b>35</b> scontenti</li></ul><svg viewBox="0 0 330 84" aria-hidden="true"><path class="fusoliera" d="M331 3H64C30 3 3 22 3 42s27 39 61 39h267"/><path class="vetri" d="M20 41V29q5-7 12-10l3 4q-6 3-7 8v10zM20 43v12q5 7 12 10l3-4q-6-3-7-8V43z"/><use href="#posto" x="67.0" y="10" class="pos"/><use href="#posto" x="67.0" y="21.5" class="pos"/><use href="#posto" x="67.0" y="33" class="pos"/><use href="#posto" x="67.0" y="51.5" class="pos"/><use href="#posto" x="67.0" y="63" class="pos"/><use href="#posto" x="79.6" y="10" class="pos"/><use href="#posto" x="79.6" y="21.5" class="pos"/><use href="#posto" x="79.6" y="33" class="pos"/><use href="#posto" x="79.6" y="51.5" class="pos"/><use href="#posto" x="79.6" y="63" class="pos"/><use href="#posto" x="92.2" y="10" class="pos"/><use href="#posto" x="92.2" y="21.5" class="pos"/><use href="#posto" x="92.2" y="33" class="pos"/><use href="#posto" x="92.2" y="51.5" class="pos"/><use href="#posto" x="92.2" y="63" class="pos"/><use href="#posto" x="104.8" y="10" class="pos"/><use href="#posto" x="104.8" y="21.5" class="pos"/><use href="#posto" x="104.8" y="33" class="pos"/><use href="#posto" x="104.8" y="51.5" class="pos"/><use href="#posto" x="104.8" y="63" class="pos"/><use href="#posto" x="117.4" y="10" class="pos"/><use href="#posto" x="117.4" y="21.5" class="pos"/><use href="#posto" x="117.4" y="33" class="pos"/><use href="#posto" x="117.4" y="51.5" class="pos"/><use href="#posto" x="117.4" y="63" class="pos"/><use href="#posto" x="130.0" y="10" class="pos"/><use href="#posto" x="130.0" y="21.5" class="pos"/><use href="#posto" x="130.0" y="33" class="pos"/><use href="#posto" x="130.0" y="51.5" class="pos"/><use href="#posto" x="130.0" y="63" class="pos"/><use href="#posto" x="142.6" y="10" class="pos"/><use href="#posto" x="142.6" y="21.5" class="pos"/><use href="#posto" x="142.6" y="33" class="pos"/><use href="#posto" x="142.6" y="51.5" class="pos"/><use href="#posto" x="142.6" y="63" class="pos"/><use href="#posto" x="155.2" y="10" class="pos"/><use href="#posto" x="155.2" y="21.5" class="pos"/><use href="#posto" x="155.2" y="33" class="pos"/><use href="#posto" x="155.2" y="51.5" class="pos"/><use href="#posto" x="155.2" y="63" class="pos"/><use href="#posto" x="167.8" y="10" class="pos"/><use href="#posto" x="167.8" y="21.5" class="pos"/><use href="#posto" x="167.8" y="33" class="pos"/><use href="#posto" x="167.8" y="51.5" class="pos"/><use href="#posto" x="167.8" y="63" class="pos"/><use href="#posto" x="180.4" y="10" class="pos"/><use href="#posto" x="180.4" y="21.5" class="pos"/><use href="#posto" x="180.4" y="33" class="pos"/><use href="#posto" x="180.4" y="51.5" class="pos"/><use href="#posto" x="180.4" y="63" class="pos"/><use href="#posto" x="193.0" y="10" class="tre"/><use href="#posto" x="193.0" y="21.5" class="tre"/><use href="#posto" x="193.0" y="33" class="tre"/><use href="#posto" x="193.0" y="51.5" class="tre"/><use href="#posto" x="193.0" y="63" class="tre"/><use href="#posto" x="205.6" y="10" class="tre"/><use href="#posto" x="205.6" y="21.5" class="tre"/><use href="#posto" x="205.6" y="33" class="tre"/><use href="#posto" x="205.6" y="51.5" class="tre"/><use href="#posto" x="205.6" y="63" class="tre"/><use href="#posto" x="218.2" y="10" class="tre"/><use href="#posto" x="218.2" y="21.5" class="tre"/><use href="#posto" x="218.2" y="33" class="tre"/><use href="#posto" x="218.2" y="51.5" class="tre"/><use href="#posto" x="218.2" y="63" class="tre"/><use href="#posto" x="230.8" y="10" class="neg"/><use href="#posto" x="230.8" y="21.5" class="neg"/><use href="#posto" x="230.8" y="33" class="neg"/><use href="#posto" x="230.8" y="51.5" class="neg"/><use href="#posto" x="230.8" y="63" class="neg"/><use href="#posto" x="243.4" y="10" class="neg"/><use href="#posto" x="243.4" y="21.5" class="neg"/><use href="#posto" x="243.4" y="33" class="neg"/><use href="#posto" x="243.4" y="51.5" class="neg"/><use href="#posto" x="243.4" y="63" class="neg"/><use href="#posto" x="256.0" y="10" class="neg"/><use href="#posto" x="256.0" y="21.5" class="neg"/><use href="#posto" x="256.0" y="33" class="neg"/><use href="#posto" x="256.0" y="51.5" class="neg"/><use href="#posto" x="256.0" y="63" class="neg"/><use href="#posto" x="268.6" y="10" class="neg"/><use href="#posto" x="268.6" y="21.5" class="neg"/><use href="#posto" x="268.6" y="33" class="neg"/><use href="#posto" x="268.6" y="51.5" class="neg"/><use href="#posto" x="268.6" y="63" class="neg"/><use href="#posto" x="281.2" y="10" class="neg"/><use href="#posto" x="281.2" y="21.5" class="neg"/><use href="#posto" x="281.2" y="33" class="neg"/><use href="#posto" x="281.2" y="51.5" class="neg"/><use href="#posto" x="281.2" y="63" class="neg"/><use href="#posto" x="293.8" y="10" class="neg"/><use href="#posto" x="293.8" y="21.5" class="neg"/><use href="#posto" x="293.8" y="33" class="neg"/><use href="#posto" x="293.8" y="51.5" class="neg"/><use href="#posto" x="293.8" y="63" class="neg"/><use href="#posto" x="306.4" y="10" class="neg"/><use href="#posto" x="306.4" y="21.5" class="neg"/><use href="#posto" x="306.4" y="33" class="neg"/><use href="#posto" x="306.4" y="51.5" class="neg"/><use href="#posto" x="306.4" y="63" class="neg"/></svg></div><div class="volo"><h2>Viaggi del 2022</h2><ul><li class="pos"><b>5</b> contenti</li><li class="tre"><b>1</b> così così</li><li class="neg"><b>18</b> scontenti</li><li class="vuoto"><b>76</b> posti vuoti</li></ul><svg viewBox="0 0 330 84" aria-hidden="true"><path class="fusoliera" d="M331 3H64C30 3 3 22 3 42s27 39 61 39h267"/><path class="vetri" d="M20 41V29q5-7 12-10l3 4q-6 3-7 8v10zM20 43v12q5 7 12 10l3-4q-6-3-7-8V43z"/><use href="#posto" x="67.0" y="10" class="pos via" style="--n:0"/><use href="#posto" x="67.0" y="21.5" class="pos via" style="--n:37"/><use href="#posto" x="67.0" y="33" class="pos via" style="--n:74"/><use href="#posto" x="67.0" y="51.5" class="pos via" style="--n:11"/><use href="#posto" x="67.0" y="63" class="pos"/><use href="#posto" x="79.6" y="10" class="pos via" style="--n:85"/><use href="#posto" x="79.6" y="21.5" class="pos via" style="--n:22"/><use href="#posto" x="79.6" y="33" class="pos via" style="--n:59"/><use href="#posto" x="79.6" y="51.5" class="pos via" style="--n:96"/><use href="#posto" x="79.6" y="63" class="pos via" style="--n:33"/><use href="#posto" x="92.2" y="10" class="pos via" style="--n:70"/><use href="#posto" x="92.2" y="21.5" class="pos via" style="--n:7"/><use href="#posto" x="92.2" y="33" class="pos"/><use href="#posto" x="92.2" y="51.5" class="pos via" style="--n:81"/><use href="#posto" x="92.2" y="63" class="pos via" style="--n:18"/><use href="#posto" x="104.8" y="10" class="pos via" style="--n:55"/><use href="#posto" x="104.8" y="21.5" class="pos via" style="--n:92"/><use href="#posto" x="104.8" y="33" class="pos via" style="--n:29"/><use href="#posto" x="104.8" y="51.5" class="pos via" style="--n:66"/><use href="#posto" x="104.8" y="63" class="pos via" style="--n:3"/><use href="#posto" x="117.4" y="10" class="pos via" style="--n:40"/><use href="#posto" x="117.4" y="21.5" class="pos via" style="--n:77"/><use href="#posto" x="117.4" y="33" class="pos via" style="--n:14"/><use href="#posto" x="117.4" y="51.5" class="pos via" style="--n:51"/><use href="#posto" x="117.4" y="63" class="pos via" style="--n:88"/><use href="#posto" x="130.0" y="10" class="pos"/><use href="#posto" x="130.0" y="21.5" class="pos via" style="--n:62"/><use href="#posto" x="130.0" y="33" class="pos via" style="--n:99"/><use href="#posto" x="130.0" y="51.5" class="pos via" style="--n:36"/><use href="#posto" x="130.0" y="63" class="pos via" style="--n:73"/><use href="#posto" x="142.6" y="10" class="pos via" style="--n:10"/><use href="#posto" x="142.6" y="21.5" class="pos via" style="--n:47"/><use href="#posto" x="142.6" y="33" class="pos via" style="--n:84"/><use href="#posto" x="142.6" y="51.5" class="pos"/><use href="#posto" x="142.6" y="63" class="pos via" style="--n:58"/><use href="#posto" x="155.2" y="10" class="pos via" style="--n:95"/><use href="#posto" x="155.2" y="21.5" class="pos via" style="--n:32"/><use href="#posto" x="155.2" y="33" class="pos via" style="--n:69"/><use href="#posto" x="155.2" y="51.5" class="pos via" style="--n:6"/><use href="#posto" x="155.2" y="63" class="pos via" style="--n:43"/><use href="#posto" x="167.8" y="10" class="pos via" style="--n:80"/><use href="#posto" x="167.8" y="21.5" class="pos via" style="--n:17"/><use href="#posto" x="167.8" y="33" class="pos via" style="--n:54"/><use href="#posto" x="167.8" y="51.5" class="pos via" style="--n:91"/><use href="#posto" x="167.8" y="63" class="pos via" style="--n:28"/><use href="#posto" x="180.4" y="10" class="pos via" style="--n:65"/><use href="#posto" x="180.4" y="21.5" class="pos"/><use href="#posto" x="180.4" y="33" class="pos via" style="--n:39"/><use href="#posto" x="180.4" y="51.5" class="pos via" style="--n:76"/><use href="#posto" x="180.4" y="63" class="pos via" style="--n:13"/><use href="#posto" x="193.0" y="10" class="tre via" style="--n:50"/><use href="#posto" x="193.0" y="21.5" class="tre via" style="--n:87"/><use href="#posto" x="193.0" y="33" class="tre via" style="--n:24"/><use href="#posto" x="193.0" y="51.5" class="tre via" style="--n:61"/><use href="#posto" x="193.0" y="63" class="tre via" style="--n:98"/><use href="#posto" x="205.6" y="10" class="tre via" style="--n:35"/><use href="#posto" x="205.6" y="21.5" class="tre via" style="--n:72"/><use href="#posto" x="205.6" y="33" class="tre via" style="--n:9"/><use href="#posto" x="205.6" y="51.5" class="tre via" style="--n:46"/><use href="#posto" x="205.6" y="63" class="tre via" style="--n:83"/><use href="#posto" x="218.2" y="10" class="tre via" style="--n:20"/><use href="#posto" x="218.2" y="21.5" class="tre via" style="--n:57"/><use href="#posto" x="218.2" y="33" class="tre"/><use href="#posto" x="218.2" y="51.5" class="tre via" style="--n:31"/><use href="#posto" x="218.2" y="63" class="tre via" style="--n:68"/><use href="#posto" x="230.8" y="10" class="neg via" style="--n:5"/><use href="#posto" x="230.8" y="21.5" class="neg"/><use href="#posto" x="230.8" y="33" class="neg via" style="--n:79"/><use href="#posto" x="230.8" y="51.5" class="neg"/><use href="#posto" x="230.8" y="63" class="neg"/><use href="#posto" x="243.4" y="10" class="neg via" style="--n:90"/><use href="#posto" x="243.4" y="21.5" class="neg"/><use href="#posto" x="243.4" y="33" class="neg via" style="--n:64"/><use href="#posto" x="243.4" y="51.5" class="neg via" style="--n:1"/><use href="#posto" x="243.4" y="63" class="neg"/><use href="#posto" x="256.0" y="10" class="neg via" style="--n:75"/><use href="#posto" x="256.0" y="21.5" class="neg"/><use href="#posto" x="256.0" y="33" class="neg"/><use href="#posto" x="256.0" y="51.5" class="neg via" style="--n:86"/><use href="#posto" x="256.0" y="63" class="neg"/><use href="#posto" x="268.6" y="10" class="neg via" style="--n:60"/><use href="#posto" x="268.6" y="21.5" class="neg"/><use href="#posto" x="268.6" y="33" class="neg"/><use href="#posto" x="268.6" y="51.5" class="neg via" style="--n:71"/><use href="#posto" x="268.6" y="63" class="neg"/><use href="#posto" x="281.2" y="10" class="neg via" style="--n:45"/><use href="#posto" x="281.2" y="21.5" class="neg via" style="--n:82"/><use href="#posto" x="281.2" y="33" class="neg"/><use href="#posto" x="281.2" y="51.5" class="neg via" style="--n:56"/><use href="#posto" x="281.2" y="63" class="neg"/><use href="#posto" x="293.8" y="10" class="neg"/><use href="#posto" x="293.8" y="21.5" class="neg via" style="--n:67"/><use href="#posto" x="293.8" y="33" class="neg"/><use href="#posto" x="293.8" y="51.5" class="neg via" style="--n:41"/><use href="#posto" x="293.8" y="63" class="neg via" style="--n:78"/><use href="#posto" x="306.4" y="10" class="neg"/><use href="#posto" x="306.4" y="21.5" class="neg via" style="--n:52"/><use href="#posto" x="306.4" y="33" class="neg"/><use href="#posto" x="306.4" y="51.5" class="neg"/><use href="#posto" x="306.4" y="63" class="neg via" style="--n:63"/></svg></div>
+  <figcaption>Ogni posto vale una recensione su cento del 2019. Nel 2022 i contenti sono scesi da 50 a 5, gli scontenti da 35 a 18. Contento vuol dire 4 o 5 stelle, scontento 1 o 2.</figcaption>
+</figure>
+
+<section class="indizio">
+  <h2>L’indizio: sembra un disastro</h2>
+  <p>Le recensioni da una o due stelle erano 19 su 100 nel 2016 e 35 nel 2019. Nel 2021 arrivano a 76, e due anni dopo sono ancora 71. Letta così, volare è diventato un disastro.</p>
+  <figure>
+    <ol class="finestrini"><li style="--v:18.6"><i></i><b>19</b><span>2016</span></li><li style="--v:23.5"><i></i><b>24</b><span>2017</span></li><li style="--v:27.3"><i></i><b>27</b><span>2018</span></li><li style="--v:35.1"><i></i><b>35</b><span>2019</span></li><li style="--v:53.3"><i></i><b>53</b><span>2020</span></li><li style="--v:76.3"><i></i><b>76</b><span>2021</span></li><li style="--v:73.4"><i></i><b>73</b><span>2022</span></li><li style="--v:71.3"><i></i><b>71</b><span>2023</span></li></ol>
+    <figcaption>Recensioni negative su 100, per anno del viaggio: sono la parte coperta dalla tendina.</figcaption>
+  </figure>
+</section>
+
+<section class="prova">
+  <div>
+    <h2>Prima prova: gli aerei si sono riempiti, le recensioni no</h2>
+    <p>Nel 2023 il traffico aereo mondiale è tornato al 94,1% del 2019. Se fosse solo peggiorato il servizio, le recensioni dovrebbero essere quasi altrettante, con meno stelle.</p>
+    <p>Invece mancano i contenti. Ogni 100 recensioni positive del 2019 ne restano 13, ogni 100 negative 59. Anche le lamentele sono diminuite: sono aumentate solo in proporzione.</p>
+  </div>
+  <figure>
+    <ul class="restano"><li class="volo"><span>Traffico aereo</span><b>94</b><i style="--v:94.1"></i></li><li class="neg"><span>Recensioni negative</span><b>59</b><i style="--v:59.0"></i></li><li class="pos"><span>Recensioni positive</span><b>13</b><i style="--v:12.53"></i></li></ul>
+    <figcaption>Nel 2023, fatto 100 il 2019. Traffico: passeggeri-chilometro in tutto il mondo, <a href="https://www.iata.org/en/iata-repository/publications/economic-reports/air-passenger-market-analysis-december-2023">dati IATA</a>. Recensioni: viaggi di gennaio-aprile raccontati entro maggio.</figcaption>
+  </figure>
+</section>
+
+<section class="prova">
+  <div>
+    <h2>Seconda prova: le stesse persone cambiano molto meno</h2>
+    <p>1.687 persone hanno recensito un volo sia nel 2018-2019 sia nel 2021-2023. Sono diventate più severe: davano un voto negativo 25 volte su 100, ora 36. Ma nel totale delle recensioni si passa da 31 a 74.</p>
+    <p>Succedeva già prima della pandemia, in piccolo. Tra il 2016-2017 e il 2018-2019 le negative salgono da 21 a 31, mentre chi ha scritto in entrambi i periodi resta fermo a 16.</p>
+  </div>
+  <figure>
+    <h3>Dal 2016-2017 al 2018-2019</h3><ul class="tratti"><li><span>Tutte le recensioni</span><div style="--a:21.3;--b:30.8"><i class="filo"></i><i class="da"></i><i class="a"></i><b class="da">21</b><b class="a">31</b></div></li><li><span>Le stesse persone</span><div style="--a:15.7;--b:16.4"><i class="filo"></i><i class="da"></i><i class="a"></i><b class="da">16</b><b class="a">16</b></div></li></ul><h3>Dal 2018-2019 al 2021-2023</h3><ul class="tratti"><li><span>Tutte le recensioni</span><div style="--a:30.8;--b:73.9"><i class="filo"></i><i class="da"></i><i class="a"></i><b class="da">31</b><b class="a">74</b></div></li><li><span>Le stesse persone</span><div style="--a:25.1;--b:36.4"><i class="filo"></i><i class="da"></i><i class="a"></i><b class="da">25</b><b class="a">36</b></div></li></ul>
+    <figcaption>Recensioni negative su 100, dal primo periodo (cerchio vuoto) al secondo (cerchio pieno).</figcaption>
+  </figure>
+</section>
+
+<section class="prova">
+  <div>
+    <h2>Terza prova: non sono solo i rimborsi</h2>
+    <p>I voli cancellati e i rimborsi mai arrivati hanno fatto arrabbiare molti. Tra le recensioni in inglese quelle che parlano di rimborsi, cancellazioni o Covid erano 12 su 100 nel 2019 e 46 nel 2021.</p>
+    <p>Ho provato a toglierle tutte. Le negative salgono lo stesso, da 31 su 100 nel 2019 a 68 nel 2022.</p>
+  </div>
+  <figure>
+    <ul class="chiave"><li class="tutte">Tutte</li><li class="senza">Senza rimborsi, cancellazioni e Covid</li></ul><div class="linee"><ul class="griglia" aria-hidden="true"><li style="--y:0">0</li><li style="--y:25">25</li><li style="--y:50">50</li><li style="--y:75">75</li></ul><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline class="tutte" points="0.00,77.6 14.29,75.1 28.57,71.4 42.86,63.2 57.14,44.4 71.43,20.3 85.71,24.8 100.00,27.9"/><polyline class="senza" points="0.00,81.5 14.29,79.7 28.57,76.8 42.86,69.4 57.14,60.5 71.43,28.7 85.71,32.3 100.00,35.1"/></svg><b class="tutte" style="--y:22.43;--x:0.00">22</b><b class="senza" style="--y:18.48;--x:0.00">18</b><b class="tutte" style="--y:36.8;--x:42.86">37</b><b class="senza" style="--y:30.58;--x:42.86">31</b><b class="tutte" style="--y:75.15;--x:85.71">75</b><b class="senza" style="--y:67.65;--x:85.71">68</b></div><ol class="anni"><li>2016</li><li>2017</li><li>2018</li><li>2019</li><li>2020</li><li>2021</li><li>2022</li><li>2023</li></ol>
+    <figcaption>Recensioni negative su 100 tra quelle in inglese, per anno del viaggio.</figcaption>
+  </figure>
+</section>
+
+<section class="verdetto">
+  <h2>Il verdetto</h2>
+  <p class="risposta">Un po’ si vola peggio, o si perdona meno. Ma soprattutto ha smesso di scrivere chi era contento.</p>
+  <p>Il voto di una compagnia aerea dopo il 2020 non si può quindi confrontare con quello di prima: non lo danno le stesse persone. Perché i contenti abbiano smesso, i dati non lo dicono.</p>
+</section>
+
+<footer>
+  <p>Fonte: 473.648 recensioni TripAdvisor di 533 compagnie aeree, per viaggi dal 2016 al 2023. Le compagnie più grandi non ci sono, perché le loro recensioni erano state raccolte solo in parte.</p>
+  <p>Una recensione non è un passeggero. Il 2023 si ferma quasi del tutto a maggio. Chi ha scritto sia prima sia dopo la pandemia è un gruppo piccolo, più abituato della media a recensire.</p>
+  <p>La pagina contiene solo totali: nessuna recensione, nessun utente, nessuna compagnia. Nessun legame con TripAdvisor.</p>
+</footer>
+</main>
+</body>
+</html>
